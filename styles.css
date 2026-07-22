@@ -18,7 +18,8 @@ body {
   background: radial-gradient(circle at top, #12361c 0, var(--bg) 42rem);
   color: var(--text);
   font-family: "Cascadia Mono", Consolas, monospace;
-  line-height: 1.6;
+  line-height: 1.65;
+  letter-spacing: .01em;
 }
 
 .site-header {
@@ -39,14 +40,19 @@ nav a:hover, nav a:focus-visible { color: #fff; text-shadow: 0 0 12px var(--acce
 
 main { max-width: 72rem; margin: auto; padding: 5rem 2rem; }
 .hero { min-height: 24rem; padding: 5rem 0; }
-.eyebrow, .section-label { color: var(--accent); letter-spacing: .16em; font-size: .75rem; }
+.eyebrow, .section-label { margin: 0 0 .75rem; color: var(--accent); letter-spacing: .16em; font-size: .75rem; }
 h1 { margin: .5rem 0; color: var(--accent); font-size: clamp(3rem, 10vw, 7rem); line-height: 1; text-shadow: 0 0 24px rgba(81, 255, 120, .6); }
-h2 { margin-top: .25rem; }
-.hero-role { font-size: clamp(1.1rem, 2vw, 1.5rem); }
-.hero-intro { color: var(--muted); }
+h2 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.25; }
+.hero-role { margin: 1rem 0 0; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.hero-intro { margin: .35rem 0 0; color: var(--muted); }
 .panel { margin: 1rem 0; padding: 1.5rem; border: 1px solid var(--line); background: var(--panel); }
+.panel > p:not(.section-label) { max-width: 65ch; margin: .75rem 0 0; }
+.section-body { display: grid; gap: .4rem; max-width: 65ch; margin-top: .75rem; }
+.section-body p { margin: 0; }
+.game-copy { max-width: none; color: var(--muted); letter-spacing: .08em; }
 .game-panel { min-height: 10rem; }
 .game-status, .game-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.game-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }
 .game-status { color: var(--muted); }
 .game-status strong { color: var(--accent); }
 #game-canvas { display: block; width: min(100%, 480px); height: auto; border: 1px solid var(--line); background: #020402; image-rendering: pixelated; }
@@ -65,4 +71,16 @@ footer { padding: 2rem; color: var(--muted); text-align: center; }
   .hero { min-height: 18rem; padding: 3rem 0; }
   nav { gap: .75rem; }
   .game-actions button { flex: 1 1 8rem; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: .95rem; }
+  .site-header { padding: .85rem; }
+  nav { width: 100%; gap: .5rem .75rem; }
+  nav a { font-size: .85rem; }
+  main { padding: 1.5rem .75rem; }
+  .hero { min-height: 15rem; padding: 2.5rem 0; }
+  .panel { padding: 1rem; }
+  .game-status { grid-template-columns: 1fr; gap: .35rem; }
+  .game-copy { font-size: .72rem; letter-spacing: .04em; }
 }
