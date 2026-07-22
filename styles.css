@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+  --bg: #050805;
+  --panel: rgba(8, 24, 12, 0.82);
+  --line: #1d7a38;
+  --text: #d9ffe0;
+  --muted: #79b787;
+  --accent: #51ff78;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: radial-gradient(circle at top, #12361c 0, var(--bg) 42rem);
+  color: var(--text);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  line-height: 1.6;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: auto;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand, nav a { color: var(--accent); text-decoration: none; }
+.brand { font-weight: 700; letter-spacing: .14em; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+nav a:hover, nav a:focus-visible { color: #fff; text-shadow: 0 0 12px var(--accent); }
+
+main { max-width: 72rem; margin: auto; padding: 5rem 2rem; }
+.hero { min-height: 24rem; padding: 5rem 0; }
+.eyebrow, .section-label { color: var(--accent); letter-spacing: .16em; font-size: .75rem; }
+h1 { margin: .5rem 0; color: var(--accent); font-size: clamp(3rem, 10vw, 7rem); line-height: 1; text-shadow: 0 0 24px rgba(81, 255, 120, .6); }
+h2 { margin-top: .25rem; }
+.hero-role { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.hero-intro { color: var(--muted); }
+.panel { margin: 1rem 0; padding: 1.5rem; border: 1px solid var(--line); background: var(--panel); }
+.game-panel { min-height: 10rem; }
+footer { padding: 2rem; color: var(--muted); text-align: center; }
+
+@media (max-width: 768px) {
+  .site-header { align-items: flex-start; flex-direction: column; padding: 1rem; }
+  main { padding: 2rem 1rem; }
+  .hero { min-height: 18rem; padding: 3rem 0; }
+  nav { gap: .75rem; }
+}
