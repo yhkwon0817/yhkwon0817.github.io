@@ -7,14 +7,16 @@
     <title>권용환 | Engineer Profile</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="game.js" defer></script>
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="#home">K.YH</a>
       <nav aria-label="주요 메뉴">
-        <a href="#profile">Profile</a>
-        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
         <a href="#games">Games</a>
       </nav>
     </header>
@@ -27,28 +29,56 @@
         <p class="hero-intro">안녕하세요</p>
       </section>
 
-      <section id="profile" class="panel" aria-labelledby="profile-title">
-        <p class="section-label">01 / PROFILE</p>
-        <h2 id="profile-title">Professional Profile</h2>
+      <section id="about" class="panel" aria-labelledby="about-title">
+        <p class="section-label">01 / ABOUT</p>
+        <h2 id="about-title">Professional Profile</h2>
         <p>삼성전자 엔지니어 · 대졸</p>
+        <p>[사람 확인 필요: 추가 자기소개 내용]</p>
       </section>
 
-      <section id="skills" class="panel" aria-labelledby="skills-title">
-        <p class="section-label">02 / SKILLS</p>
-        <h2 id="skills-title">Skills</h2>
-        <p>[사람 확인 필요]</p>
+      <section id="experience" class="panel" aria-labelledby="experience-title">
+        <p class="section-label">02 / EXPERIENCE</p>
+        <h2 id="experience-title">Experience</h2>
+        <p>삼성전자 엔지니어</p>
+        <p>학력: 대졸</p>
       </section>
 
       <section id="projects" class="panel" aria-labelledby="projects-title">
         <p class="section-label">03 / PROJECTS</p>
         <h2 id="projects-title">Projects</h2>
-        <p>[사람 확인 필요]</p>
+        <p>[사람 확인 필요: 확인된 프로젝트 정보 없음]</p>
+      </section>
+
+      <section id="contact" class="panel" aria-labelledby="contact-title">
+        <p class="section-label">04 / CONTACT</p>
+        <h2 id="contact-title">Contact</h2>
+        <p>연락처와 외부 링크는 공개하지 않습니다.</p>
       </section>
 
       <section id="games" class="panel game-panel" aria-labelledby="games-title">
-        <p class="section-label">04 / GAMES</p>
+        <p class="section-label">05 / GAMES</p>
         <h2 id="games-title">Games</h2>
-        <p>게임 모듈 준비 중입니다.</p>
+        <p>KEYBOARD / WASD / TOUCH CONTROLS</p>
+        <div class="game-status" aria-live="polite">
+          <span>Status: <strong id="game-status">READY</strong></span>
+          <span>Score: <strong id="score">0</strong></span>
+          <span>High score: <strong id="high-score">0</strong></span>
+        </div>
+        <canvas id="game-canvas" width="480" height="320" aria-label="지렁이 게임 화면"></canvas>
+        <div class="game-actions">
+          <button id="start-game" type="button">Start</button>
+          <button id="pause-game" type="button" disabled>Pause</button>
+          <button id="restart-game" type="button">Restart</button>
+        </div>
+        <div class="touch-controls" aria-label="게임 방향 버튼">
+          <button type="button" data-direction="up" aria-label="위로">▲</button>
+          <div>
+            <button type="button" data-direction="left" aria-label="왼쪽">◀</button>
+            <button type="button" data-direction="down" aria-label="아래로">▼</button>
+            <button type="button" data-direction="right" aria-label="오른쪽">▶</button>
+          </div>
+        </div>
+        <p id="item-status" class="item-status" aria-live="polite">Item scan: every 10s / effect: 3s</p>
       </section>
     </main>
 
