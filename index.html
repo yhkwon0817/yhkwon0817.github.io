@@ -8,8 +8,11 @@
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
     <script src="game.js" defer></script>
+    <script src="omok.js" defer></script>
+    <script src="galaga.js" defer></script>
   </head>
   <body>
+    <canvas id="matrix-canvas" aria-hidden="true"></canvas>
     <header class="site-header">
       <a class="brand" href="#home">K.YH</a>
       <nav aria-label="주요 메뉴">
@@ -69,6 +72,12 @@
         <div class="section-body game-copy">
           <p>KEYBOARD / WASD / TOUCH CONTROLS</p>
         </div>
+        <div class="game-tabs" role="tablist" aria-label="게임 선택">
+          <button type="button" class="game-tab is-active" data-game-target="snake" role="tab" aria-selected="true">Snake</button>
+          <button type="button" class="game-tab" data-game-target="omok" role="tab" aria-selected="false">Omok</button>
+          <button type="button" class="game-tab" data-game-target="galaga" role="tab" aria-selected="false">Galaga</button>
+        </div>
+        <div id="game-snake" class="game-view">
         <div class="game-status" aria-live="polite">
           <span>Status: <strong id="game-status">READY</strong></span>
           <span>Score: <strong id="score">0</strong></span>
@@ -89,6 +98,35 @@
           </div>
         </div>
         <p id="item-status" class="item-status" aria-live="polite">Item scan: every 10s / effect: 3s</p>
+        </div>
+        <div id="game-omok" class="game-view" hidden>
+          <div class="game-status" aria-live="polite">
+            <span>Mode: <strong id="omok-status">READY</strong></span>
+            <span>Turn: <strong id="omok-turn">BLACK</strong></span>
+          </div>
+          <canvas id="omok-canvas" width="450" height="450" aria-label="오목 게임판"></canvas>
+          <div class="game-actions"><button id="omok-restart" type="button">Restart Omok</button></div>
+          <p class="item-status">Two-player local mode / tap or click the board</p>
+        </div>
+        <div id="game-galaga" class="game-view" hidden>
+          <div class="game-status" aria-live="polite">
+            <span>Status: <strong id="galaga-status">READY</strong></span>
+            <span>Score: <strong id="galaga-score">0</strong></span>
+            <span>Lives: <strong id="galaga-lives">3</strong></span>
+          </div>
+          <canvas id="galaga-canvas" width="480" height="320" aria-label="갤러그 게임 화면"></canvas>
+          <div class="game-actions">
+            <button id="galaga-start" type="button">Start Galaga</button>
+            <button id="galaga-pause" type="button" disabled>Pause</button>
+            <button id="galaga-restart" type="button">Restart Galaga</button>
+          </div>
+          <div class="touch-controls" aria-label="갤러그 조작 버튼">
+            <button type="button" data-galaga="left" aria-label="갤러그 왼쪽">◀</button>
+            <button type="button" data-galaga="fire" aria-label="갤러그 발사">●</button>
+            <button type="button" data-galaga="right" aria-label="갤러그 오른쪽">▶</button>
+          </div>
+          <p class="item-status">Arrow keys / A-D move / Space fires</p>
+        </div>
       </section>
     </main>
 
